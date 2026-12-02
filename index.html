@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STOCK WAR 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060b17;--card:#0e1730;--line:#1d2b4b;--tx:#e6ecf8;--mut:#8493b3;--up:#19d98b;--dn:#ff4d67;--gold:#ffc94d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 500px at 50% -10%,#10234a,var(--bg));color:var(--tx);font:15px/1.5 Barlow,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3,.big{font-family:'Barlow Condensed',Impact,sans-serif;letter-spacing:.02em;margin:.3em 0}
+.wrap{max-width:1200px;margin:auto;padding:16px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}.sm,small{color:var(--mut);font-size:13px}
+.up{color:var(--up)}.dn{color:var(--dn)}.gold{color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.b{border:0;border-radius:8px;padding:10px 18px;font:600 15px Barlow,sans-serif;cursor:pointer;color:#04110b;background:var(--up)}
+.b.r{background:var(--dn);color:#fff}.b.o{background:var(--gold)}.b.s{background:#1b2849;color:var(--tx)}.b:disabled{opacity:.35;cursor:not-allowed}.b:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input,select{background:#09112a;border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:10px;font:inherit;min-width:0}
+.hero{text-align:center;padding:48px 16px 28px}.hero h1{font-size:clamp(60px,12vw,150px);line-height:.9;font-weight:800;margin:.1em 0}.hero h1 span{color:var(--up)}
+.hero h3{font-size:26px;font-weight:600;color:var(--mut)}.tag{display:inline-block;background:#16244a;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:600}
+.tagline{font-size:20px;color:var(--gold);margin:12px 0 22px}
+.tape{overflow:hidden;border-block:1px solid var(--line);background:#08102a;white-space:nowrap}.tape div{display:inline-block;padding:8px 0;animation:tape 40s linear infinite}.tape span{margin:0 22px;font-weight:600}
+@keyframes tape{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.tape div{animation:none}}
+.rounds{display:grid;grid-template-columns:1fr 2fr;gap:12px}.rounds .main{border-color:var(--up);background:linear-gradient(135deg,#0e1730,#0b2a2b)}.rounds h3{font-size:28px}
+.rules li{margin:6px 0}.lg{max-width:380px;margin:12vh auto;display:grid;gap:12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);background:#08102a;position:sticky;top:0;z-index:5}.top b{font:800 24px 'Barlow Condensed'}
+.pill{border-radius:20px;padding:3px 12px;font-weight:700;font-size:13px}.pill.running{background:#0d3a2a;color:var(--up)}.pill.paused{background:#43370f;color:var(--gold)}.pill.setup{background:#1b2849;color:var(--mut)}.pill.ended{background:#4a1522;color:var(--dn)}
+.timer{font:800 24px 'Barlow Condensed';font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.stats b{display:block;font:800 26px 'Barlow Condensed'}
+.tabs{display:flex;gap:6px;margin:16px 0 10px;flex-wrap:wrap}.tabs button{background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:7px 16px;cursor:pointer;font:600 14px Barlow;text-transform:capitalize}.tabs button.on{background:var(--tx);color:#07101f}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.price{font:800 30px 'Barlow Condensed';margin:6px 0}.price span{font:600 14px Barlow}.grid .card{display:grid;gap:4px}
+.grid h3.sec,h3.sec{grid-column:1/-1}h3.sec{margin:18px 0 6px;font-size:22px;color:var(--mut)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mut);font-weight:600;font-size:13px}td input{width:90px}
+.ov{position:fixed;inset:0;background:#000b;display:grid;place-items:center;z-index:20;padding:12px;overflow:auto}.md{width:min(480px,100%);display:grid;gap:8px}.win .md{width:min(620px,100%);text-align:center}
+.win h1{font-size:64px;color:var(--gold);animation:pop .8s cubic-bezier(.2,1.6,.4,1)}.trophy{font-size:70px}@keyframes pop{from{transform:scale(.3);opacity:0}}
+.spark{width:100%;height:60px;background:#09112a;border-radius:8px}
+#toast{position:fixed;right:12px;bottom:12px;display:grid;gap:8px;z-index:30}.t{padding:10px 16px;border-radius:8px;font-weight:600;max-width:340px}.t.ok{background:var(--up);color:#04110b}.t.err{background:var(--dn);color:#fff}
+#rep{display:none}@media print{body>*:not(#rep){display:none!important}#rep{display:block;color:#000;background:#fff;padding:20px}#rep td,#rep th{color:#000;border-color:#999}}
+@media(max-width:720px){.rounds{grid-template-columns:1fr}}
+</style></head><body>
+<div id="app"></div><div id="modal"></div><div id="toast"></div><div id="rep"></div>
+<script>
+// ===== CONFIG: paste from Supabase > Project Settings > API (anon/public key ONLY) =====
+const SB_URL='https://YOUR-PROJECT.supabase.co', SB_KEY='YOUR_ANON_PUBLIC_KEY';
+// ======================================================================================
+const SEC=['FMCG','BANKING','AGRICULTURE','DEFENCE','INFORMATION TECHNOLOGY','AUTOMOBILE','PHARMACEUTICALS','ENERGY'];
+const RULES=['Participants may compete individually or in teams of two.','Each participant/team will receive ₹1,00,000 in virtual trading capital.','Buy and sell only the stocks provided or approved by the organisers.','All trades must be completed within the given competition time.','Only virtual money may be used; real-money trading is strictly prohibited.','Mobile phones, external assistance, and unauthorised websites or tools are not allowed during the event.','Manipulation, false information, or any unfair trading practice may lead to disqualification.','Participants must maintain and submit their final portfolio details as instructed by the organisers.','The participant/team with the highest final portfolio value will be declared the winner.','The organisers’ and judges’ decisions will be final.'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rs=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pn=(v,f=rs)=>`<span class="${v>=0?'up':'dn'}">${v>0?'+':''}${f(v)}</span>`;
+const dt=t=>new Date(t).toLocaleString('en-IN');
+const tbl=(h,r)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${h.length}" class="sm">Nothing here yet.</td></tr>`}</table></div>`;
+const pill=s=>`<span class="pill ${s}">${{setup:'Not started',running:'Trading live',paused:'Paused',ended:'Ended'}[s]}</span>`;
+const blank=()=>({role:'',tok:'',d:null,tab:'',sec:'ALL',q:'',ex:null,last:'',shell:'',sus:false,won:false});
+let S=Object.assign(blank(),{role:sessionStorage.role||'',tok:sessionStorage.tok||''});
+function toast(m,ok){const t=document.createElement('div');t.className='t '+(ok?'ok':'err');t.textContent=m;$('#toast').append(t);setTimeout(()=>t.remove(),4500)}
+async function rpc(fn,a){
+  const r=await fetch(`${SB_URL}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(a||{})});
+  const j=await r.json().catch(()=>null);
+  if(!r.ok){const m=(j&&j.message)||'Server error';if(m==='AUTH'&&S.tok){toast('Session expired. Log in again.');logout();}throw new Error(m==='AUTH'?'Session expired':m)}
+  return j}
+// ---------- public pages ----------
+function home(){
+  clearInterval(S.iv);clearInterval(S.tk);S.shell='';
+  const t=['SUNF ▲ 481.20','MRDB ▼ 918.50','AEGS ▲ 1,262.00','NEXA ▲ 1,590.40','VELM ▼ 866.10','VCRP ▲ 694.30','SLPW ▲ 341.90','GFAG ▼ 308.25'].map(x=>`<span class="${x.includes('▲')?'up':'dn'}">${x}</span>`).join('');
+  $('#app').innerHTML=`<div class="tape"><div>${t+t+t+t}</div></div>
+  <header class="hero"><p class="sm">St. Joseph’s College (Autonomous) · Department of Business Analytics</p>
+  <h1>STOCK WAR <span>2026</span></h1><h3>Virtual Stock Market Trading Competition</h3><p class="tagline">Think Smart. Trade Smart. Win Big.</p>
+  <div class="row" style="justify-content:center"><button class="b" onclick="login('team')">Team login</button><button class="b o" onclick="login('admin')">Admin login</button></div></header>
+  <section class="wrap"><h2>Event rounds</h2><div class="rounds"><div class="card"><small>Round 1</small><h3>Stock Market Quiz</h3></div>
+  <div class="card main"><small>Round 2 · the main event</small><h3>Virtual Stock Trading</h3><p>Start with ₹1,00,000 virtual capital. Trade eight sectors on one shared live market. Rankings stay hidden until the organisers end the competition.</p></div></div>
+  <h2 style="margin-top:28px">Rules and regulations</h2><ol class="rules">${RULES.map(r=>`<li>${r}</li>`).join('')}</ol>
+  <p class="sm">All stocks are virtual competition instruments. No real money is used.</p></section>`}
+function login(role){
+  const T=role=='team';
+  $('#app').innerHTML=`<div class="card lg"><h2>${T?'Team':'Admin'} login</h2>${T?'<input id="u" placeholder="Team ID" autocapitalize="characters" autocomplete="username">':''}<input id="p" type="password" placeholder="${T?'PIN':'Admin password'}" autocomplete="current-password"><button class="b" id="go">Log in</button><a href="#" class="sm" onclick="home();return false">Back to home</a></div>`;
+  $('#go').onclick=async()=>{try{S.tok=await rpc(T?'team_login':'admin_login',T?{tid:$('#u').value,p:$('#p').value}:{p:$('#p').value});S.role=role;sessionStorage.role=role;sessionStorage.tok=S.tok;start()}catch(e){toast(e.message)}};
+  $('#p').onkeydown=e=>e.key=='Enter'&&$('#go').click()}
+function logout(){const t=S.tok;clearInterval(S.iv);clearInterval(S.tk);S=blank();sessionStorage.clear();if(t)rpc('logout',{tok:t}).catch(()=>{});$('#modal').innerHTML='';home()}
+function start(){clearInterval(S.iv);clearInterval(S.tk);S.shell='';S.tab=S.role=='team'?'market':'control';refresh(1);S.iv=setInterval(()=>refresh(0),4000);S.tk=setInterval(tick,1000)}
+async function refresh(f){if(!S.tok)return;try{S.d=await rpc(S.role=='team'?'team_state':'admin_state',{tok:S.tok})}catch(e){return f&&toast(e.message)}paint(f)}
+function paint(f){if(!S.d)return;const j=JSON.stringify(S.d);if(!f&&j===S.last)return;if(!f&&S.role=='admin'&&document.activeElement.matches('input,select'))return;S.last=j;S.role=='team'?pTeam():pAdmin()}
+function tick(){const c=S.d&&S.d.comp,e=$('#tm');if(!c||!e)return;let s=null;if(c.status=='running')s=Math.max(0,(new Date(c.ends_at)-Date.now())/1000);else if(c.status=='paused')s=c.left_secs;
+  e.textContent=s==null?'--:--':'⏱ '+[Math.floor(s/3600),Math.floor(s/60)%60,Math.floor(s%60)].map(x=>String(x).padStart(2,'0')).join(':');
+  if(c.status=='running'&&s<=0&&!S.busy){S.busy=1;refresh(1).finally(()=>S.busy=0)}}
+function closeM(){$('#modal').innerHTML=''}
+function setTab(t){S.tab=t;paint(1)}
+function tabs(l){return `<div class="tabs">${l.map(t=>`<button class="${S.tab==t?'on':''}" onclick="setTab('${t}')">${t}</button>`).join('')}</div>`}
+// ---------- team ----------
+function pTeam(){
+  const d=S.d,t=d.team,c=d.comp,H=d.holdings;
+  if(S.shell!='team'){S.shell='team';$('#app').innerHTML=`<div class="top"><b>STOCK WAR <span class="gold">2026</span></b><div id="st"></div><div class="row"><span id="tm" class="timer"></span><button class="b s" onclick="printRep()">Print report</button><button class="b s" onclick="logout()">Log out</button></div></div>
+  <div class="wrap"><div id="stats" class="stats"></div><div id="tb"></div><div id="bar" class="row" style="margin-bottom:8px"><input id="q" placeholder="Search stocks" oninput="S.q=this.value;paint(1)"><select id="sc" onchange="S.sec=this.value;paint(1)"><option value="ALL">All sectors</option>${SEC.map(s=>`<option>${s}</option>`).join('')}</select></div><div id="main"></div></div>`}
+  const mkt=H.reduce((a,h)=>a+h.qty*h.price,0),inv=H.reduce((a,h)=>a+h.qty*h.avg,0),pv=+t.cash+mkt,pl=pv-100000;
+  $('#st').innerHTML=pill(c.status);
+  $('#stats').innerHTML=[['Initial capital',rs(100000)],['Available cash',rs(t.cash)],['Invested (cost)',rs(inv)],['Portfolio value',rs(pv)],['Profit / loss',pn(pl)],['Return',pn(pl/1000,v=>v.toFixed(2)+'%')]].map(x=>`<div class="card"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('');
+  const L=['market','portfolio','history','profile'];if(d.board)L.push('results');if(!L.includes(S.tab))S.tab='market';
+  $('#tb').innerHTML=tabs(L);$('#bar').style.display=S.tab=='market'?'flex':'none';
+  const m=$('#main'),open=c.status=='running';
+  if(S.tab=='market'){const q=S.q.toLowerCase(),own=Object.fromEntries(H.map(h=>[h.stock_id,h.qty]));
+    m.innerHTML=(open?'':`<p class="card dn">Trading is closed right now (${pill(c.status)}). You can browse prices.</p>`)+`<div class="grid">`+SEC.filter(s=>S.sec=='ALL'||S.sec==s).map(sec=>{
+      const l=d.stocks.filter(x=>x.sector==sec&&(x.name+x.symbol).toLowerCase().includes(q));if(!l.length)return'';
+      return `<h3 class="sec">${sec}</h3>`+l.map(s=>{const pv=s.price-s.chg,pc=pv?s.chg/pv*100:0;
+        return `<div class="card"><div class="row sp"><b>${esc(s.name)}</b><span class="tag">${esc(s.symbol)}</span></div><small>${esc(s.sector)} · virtual instrument</small>
+        <div class="price">${rs(s.price)} <span class="${s.chg>=0?'up':'dn'}">${s.chg>=0?'▲':'▼'} ${Math.abs(s.chg).toFixed(2)} (${pc.toFixed(2)}%)</span></div>
+        <div class="row"><button class="b" ${open?'':'disabled'} onclick="tradeM(${s.id},'BUY')">BUY</button><button class="b r" ${open&&own[s.id]?'':'disabled'} onclick="tradeM(${s.id},'SELL')">SELL${own[s.id]?' ('+own[s.id]+')':''}</button></div></div>`}).join('')}).join('')+`</div>`}
+  if(S.tab=='portfolio')m.innerHTML=tbl(['Stock','Qty','Avg price','Market price','Value','Profit / loss',''],H.map(h=>[esc(h.name)+' <span class="tag">'+esc(h.symbol)+'</span>',h.qty,rs(h.avg),rs(h.price),rs(h.qty*h.price),pn(h.qty*(h.price-h.avg)),`<button class="b r" ${open?'':'disabled'} onclick="tradeM(${h.stock_id},'SELL')">Sell</button>`]));
+  if(S.tab=='history')m.innerHTML=tbl(['Time','Type','Stock','Qty','Price','Total'],d.tx.map(x=>[dt(x.ts),`<b class="${x.type=='BUY'?'up':'dn'}">${x.type}</b>`,esc(x.symbol),x.qty,rs(x.price),rs(x.total)]));
+  if(S.tab=='profile')m.innerHTML=`<div class="card"><h2>${esc(t.name)}</h2><p>Team ID: <b>${esc(t.id)}</b></p><p>Initial capital: ${rs(100000)}</p><p>Status: ${pill(c.status)}</p><p class="sm">Only you can see this portfolio. Rankings are revealed when the organisers end the competition.</p></div>`;
+  if(S.tab=='results')m.innerHTML=`<button class="b o" onclick="winner(S.d.board)">Show winner screen</button>`+tbl(['Rank','Team','Final value'],d.board.map(x=>[x.rank,esc(x.team),rs(x.final)]));
+  if(d.board&&!S.won){S.won=1;winner(d.board)}}
+async function tradeM(id,type){
+  const s=S.d.stocks.find(x=>x.id==id),own=(S.d.holdings.find(h=>h.stock_id==id)||{}).qty||0;let h=[];
+  try{h=await rpc('price_hist',{tok:S.tok,sid:id})}catch(e){}
+  $('#modal').innerHTML=`<div class="ov"><div class="card md"><h2>${type} ${esc(s.name)} <span class="tag">${esc(s.symbol)}</span></h2>${spark(h)}
+  <p>Current price: <b>${rs(s.price)}</b></p><p class="sm">${type=='BUY'?'Available cash: '+rs(S.d.team.cash):'Shares you own: '+own}. Orders fill at the market price at confirmation.</p>
+  <input id="qty" type="number" min="1" step="1" placeholder="Quantity"><p>Total: <b id="tot">₹0.00</b></p>
+  <div class="row"><button class="b ${type=='BUY'?'':'r'}" id="ok">Confirm ${type.toLowerCase()}</button><button class="b s" onclick="closeM()">Cancel</button></div></div></div>`;
+  const q=$('#qty');q.oninput=()=>$('#tot').textContent=rs((+q.value||0)*s.price);q.focus();
+  $('#ok').onclick=async()=>{const n=Math.floor(+q.value);if(!(n>0))return toast('Enter a quantity of 1 or more');
+    if(type=='BUY'&&n*s.price>S.d.team.cash)return toast('Not enough cash for this order');if(type=='SELL'&&n>own)return toast('You own only '+own+' shares');
+    $('#ok').disabled=true;try{await rpc('trade',{tok:S.tok,sid:id,typ:type,q:n,rq:crypto.randomUUID()});toast(`${type=='BUY'?'Bought':'Sold'} ${n} × ${s.symbol}`,1);closeM();refresh(1)}catch(e){toast(e.message);$('#ok').disabled=false}}}
+function spark(h){if(h.length<2)return'<p class="sm">No price history yet.</p>';const v=h.map(x=>+x.price),mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1;
+  const p=v.map((y,i)=>`${(i/(v.length-1)*300).toFixed(1)},${(57-(y-mn)/r*54).toFixed(1)}`).join(' ');
+  return `<svg viewBox="0 0 300 60" class="spark" preserveAspectRatio="none"><polyline fill="none" stroke="${v.at(-1)>=v[0]?'#19d98b':'#ff4d67'}" stroke-width="2" points="${p}"/></svg><p class="sm">Low ${rs(mn)} · High ${rs(mx)}</p>`}
+function winner(b){const w=b.filter(x=>x.rank==1);
+  $('#modal').innerHTML=`<div class="ov win"><div class="card md"><div class="trophy">🏆</div><h2>And the winner is</h2><h1>${w.map(x=>esc(x.team)).join(' & ')}</h1><p>Final portfolio value: <b>${rs(w[0].final)}</b></p>${tbl(['Rank','Team','Final value'],b.map(x=>[x.rank,esc(x.team),rs(x.final)]))}<button class="b" onclick="closeM()">Close</button></div></div>`}
+function printRep(){const d=S.d;let h='<h1>STOCK WAR 2026 — Portfolio report</h1>';
+  if(S.role=='team'){const t=d.team,mkt=d.holdings.reduce((a,x)=>a+x.qty*x.price,0);h+=`<h2>${esc(t.name)} (${esc(t.id)})</h2><p>Cash ${rs(t.cash)} · Holdings ${rs(mkt)} · <b>Final value ${rs(+t.cash+mkt)}</b> · Return ${((+t.cash+mkt-1e5)/1000).toFixed(2)}%</p><h3>Holdings</h3>`+tbl(['Stock','Qty','Avg','Price','Value'],d.holdings.map(x=>[esc(x.symbol),x.qty,rs(x.avg),rs(x.price),rs(x.qty*x.price)]))+'<h3>Transactions</h3>'+tbl(['Time','Type','Stock','Qty','Price','Total'],d.tx.map(x=>[dt(x.ts),x.type,esc(x.symbol),x.qty,rs(x.price),rs(x.total)]))}
+  else h+=tbl(['Rank','ID','Team','Cash','Holdings','Final value','Return'],d.teams.map((x,i)=>[i+1,esc(x.id),esc(x.name),rs(x.cash),rs(x.mkt),rs(x.val),((x.val-1e5)/1000).toFixed(2)+'%']));
+  $('#rep').innerHTML=h+`<p>Printed ${dt(Date.now())}</p>`;window.print()}
+// ---------- admin ----------
+function pAdmin(){
+  const d=S.d,c=d.comp;
+  if(S.shell!='admin'){S.shell='admin';$('#app').innerHTML=`<div class="top"><b>STOCK WAR <span class="gold">ADMIN</span></b><div id="st"></div><div class="row"><span id="tm" class="timer"></span><button class="b s" onclick="logout()">Log out</button></div></div><div class="wrap"><div id="tb"></div><div id="main"></div></div>`}
+  $('#st').innerHTML=pill(c.status);$('#tb').innerHTML=tabs(['control','teams','stocks','transactions']);const m=$('#main');
+  if(S.tab=='control'){const T=d.teams;
+    m.innerHTML=`<div class="card row sp"><div class="row">${pill(c.status)}<small>Duration</small><input id="dur" type="number" min="1" value="${c.mins||60}" style="width:80px"><small>min</small></div>
+    <div class="row"><button class="b" onclick="comp('start')">Start</button><button class="b o" onclick="comp('pause')">Pause</button><button class="b" onclick="comp('resume')">Resume</button><button class="b r" onclick="comp('end')">End competition</button><button class="b s" onclick="comp('reset')">Reset (testing)</button></div></div>
+    ${c.status=='ended'&&d.board.length?`<div class="card" style="margin-top:10px"><h2>Winner: <span class="gold">${d.board.filter(x=>x.rank==1).map(x=>esc(x.team)).join(' & ')}</span> with ${rs(d.board[0].final)}</h2><button class="b o" onclick="winner(S.d.board)">Show winner screen</button></div>`:''}
+    <div class="row sp"><h2>${c.status=='ended'?'Final leaderboard':'Live standings (admin only)'}</h2><div class="row"><button class="b s" onclick="csv()">Export CSV</button><button class="b s" onclick="printRep()">Print</button></div></div>
+    ${tbl(['#','Team','Cash','Invested (cost)','Holdings (market)','Portfolio value','Profit / loss','Return',''],T.flatMap((x,i)=>{const r=[[i+1,esc(x.name)+' <span class="tag">'+esc(x.id)+'</span>',rs(x.cash),rs(x.inv),rs(x.mkt),'<b>'+rs(x.val)+'</b>',pn(x.val-1e5),pn((x.val-1e5)/1000,v=>v.toFixed(2)+'%'),`<button class="b s" onclick="S.ex=S.ex=='${x.id}'?null:'${x.id}';paint(1)">${S.ex==x.id?'Hide':'Portfolio'}</button>`]];
+      if(S.ex==x.id)r.push(['','<small>Holdings</small>',d.hold.filter(h=>h.team_id==x.id).map(h=>`${esc(h.symbol)} ×${h.qty} @ ${rs(h.avg)}`).join('<br>')||'<small>none</small>','','','','','','']);return r}))}`}
+  if(S.tab=='teams')m.innerHTML=`<div class="card row"><input id="tid" placeholder="Team ID"><input id="tnm" placeholder="Team name"><input id="tpin" placeholder="PIN or password"><button class="b s" onclick="gen()">Generate</button><button class="b" onclick="addTeam()">Add team</button></div><p class="sm">PINs are stored hashed and cannot be viewed later. Use Reset PIN to issue a new one.</p>`+
+    tbl(['ID','Team','Cash',''],d.teams.map(x=>[esc(x.id),esc(x.name),rs(x.cash),`<button class="b s" onclick="renT('${x.id}')">Rename</button> <button class="b s" onclick="pinT('${x.id}')">Reset PIN</button>`]));
+  if(S.tab=='stocks')m.innerHTML=`<div class="card row"><input id="ns" placeholder="Symbol" style="width:100px"><input id="nn" placeholder="Company name"><select id="nc">${SEC.map(s=>`<option>${s}</option>`).join('')}</select><input id="np" type="number" min="0.01" step="0.01" placeholder="Initial price" style="width:130px"><button class="b" onclick="addS()">Add stock</button></div>
+    ${tbl(['Symbol','Company','Sector','Price','New price','Apply in (min, 0 = now)','','',''],d.stocks.map(s=>[esc(s.symbol),esc(s.name),esc(s.sector),'<b>'+rs(s.price)+'</b>',`<input id="p${s.id}" type="number" min="0.01" step="0.01">`,`<input id="m${s.id}" type="number" min="0" value="0">`,`<button class="b o" onclick="setP(${s.id})">Set price</button>`,`<button class="b s" onclick="togS(${s.id})">${s.enabled?'Disable':'Enable'}</button> <button class="b s" onclick="edS(${s.id})">Edit</button>`,`<button class="b r" onclick="delS(${s.id})">Delete</button>`]))}
+    <h3>Scheduled price changes</h3>${tbl(['Stock','New price','Applies at'],d.sched.map(x=>[esc(x.symbol),rs(x.price),dt(x.ts)]))}`;
+  if(S.tab=='transactions')m.innerHTML=`<label class="row"><input type="checkbox" ${S.sus?'checked':''} onchange="S.sus=this.checked;paint(1)"> Suspicious only (single trade above ₹50,000)</label>`+tbl(['Time','Team','Stock','Type','Qty','Price','Total',''],d.tx.filter(x=>!S.sus||x.flag).map(x=>[dt(x.ts),esc(x.team_id),esc(x.symbol),`<b class="${x.type=='BUY'?'up':'dn'}">${x.type}</b>`,x.qty,rs(x.price),rs(x.total),x.flag?'<b class="gold">⚠ large</b>':'']))}
+async function act(fn,a,msg){try{await rpc(fn,{tok:S.tok,...a});if(msg)toast(msg,1);await refresh(1);return 1}catch(e){toast(e.message)}}
+function comp(a){if((a=='end'&&!confirm('End the competition now? Trading stops and the leaderboard unlocks for everyone.'))||(a=='reset'&&!confirm('RESET wipes all trades and restores every team to ₹1,00,000. Testing only. Continue?')))return;act('admin_comp',{act:a,dur:+($('#dur')||{}).value||60},'Done: '+a)}
+const rnd=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>x%10).join('');
+function gen(){$('#tid').value='TW'+rnd(3);$('#tpin').value=rnd(6)}
+async function addTeam(){const i=$('#tid').value,p=$('#tpin').value;if(await act('admin_team',{tid:i,nm:$('#tnm').value,pin_:p},'Team saved'))alert(`Team ID: ${i.toUpperCase()}\nPIN: ${p}\n\nNote these down now. The PIN cannot be shown again.`)}
+const TN=id=>S.d.teams.find(x=>x.id==id).name;
+function renT(id){const n=prompt('New team name',TN(id));if(n)act('admin_team',{tid:id,nm:n,pin_:''},'Renamed')}
+async function pinT(id){if(!confirm('Reset PIN for '+id+'? Their current session will end.'))return;const p=rnd(6);if(await act('admin_team',{tid:id,nm:TN(id),pin_:p},'PIN reset'))alert(`New PIN for ${id}: ${p}`)}
+const SK=id=>S.d.stocks.find(x=>x.id==id);
+const addS=()=>act('admin_stock',{sid:null,sym:$('#ns').value,nm:$('#nn').value,sec:$('#nc').value,pr:+$('#np').value||null,en:true},'Stock added');
+const setP=id=>act('admin_price',{sid:id,pr:+$('#p'+id).value||null,delay:+$('#m'+id).value||0},'Price saved');
+const togS=id=>{const s=SK(id);act('admin_stock',{sid:id,sym:s.symbol,nm:s.name,sec:s.sector,pr:s.price,en:!s.enabled},s.enabled?'Disabled':'Enabled')};
+function edS(id){const s=SK(id),sym=prompt('Symbol',s.symbol),nm=sym&&prompt('Company name',s.name),sec=nm&&prompt('Sector (exact name)',s.sector);if(sec)act('admin_stock',{sid:id,sym,nm,sec:sec.toUpperCase(),pr:s.price,en:s.enabled},'Stock updated')}
+const delS=id=>confirm('Delete '+SK(id).symbol+'?')&&act('admin_del_stock',{sid:id},'Deleted');
+function csv(){const r=[['Rank','Team ID','Team','Cash','Invested cost','Holdings market value','Final value','Profit/Loss','Return %'],...S.d.teams.map((x,i)=>[i+1,x.id,x.name,x.cash,x.inv,x.mkt,x.val,(x.val-1e5).toFixed(2),((x.val-1e5)/1000).toFixed(2)])];
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.map(x=>x.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n')],{type:'text/csv'}));a.download='stockwar2026_results.csv';a.click()}
+// ---------- boot ----------
+if(S.tok&&S.role)start();else home();
+</script></body></html>
