@@ -1,0 +1,31 @@
+appId: com.dharshanc31.financetracker
+productName: Finance Tracker
+copyright: Copyright (c) 2026 dharshanC31
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - package.json
+asar: true
+electronLanguages:
+  - en-US
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+nsis:
+  artifactName: Finance-Tracker-Setup.exe
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Finance Tracker
+  # Keep the user's database when uninstalling or updating (it lives in %APPDATA%\Finance Tracker)
+  deleteAppDataOnUninstall: false
+portable:
+  artifactName: Finance-Tracker.exe

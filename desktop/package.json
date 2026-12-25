@@ -1,0 +1,25 @@
+{
+  "name": "finance-tracker-desktop",
+  "productName": "Finance Tracker",
+  "version": "1.0.0",
+  "description": "Finance Tracker for Windows (Electron + local SQLite)",
+  "author": "dharshanC31",
+  "license": "MIT",
+  "private": true,
+  "main": "dist/main.cjs",
+  "scripts": {
+    "build:renderer": "npm --prefix ../frontend run build:desktop",
+    "build:electron": "node scripts/build.mjs",
+    "build": "npm run build:renderer && npm run build:electron",
+    "start": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --win --x64",
+    "dist:dir": "npm run build && electron-builder --win --x64 --dir",
+    "test:e2e": "node tests/e2e.mjs"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.25.0",
+    "playwright-core": "^1.66.1"
+  }
+}
